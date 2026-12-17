@@ -1,0 +1,12 @@
+[project]
+name = "recommender"
+version = "0.1.0"
+description = "Movie recommender built from scratch on MovieLens 100K: popularity baseline, item-based collaborative filtering and matrix factorisation (ALS), served with FastAPI."
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
