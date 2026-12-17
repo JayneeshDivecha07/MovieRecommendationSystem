@@ -63,3 +63,13 @@ class ImplicitALSRecommender(Recommender):
 
     def score_all(self, u: int) -> np.ndarray:
         return self.Q @ self.P[u]
+
+    def similar_movies(self, movie_id: int, k: int = 10) -> list[tuple[int, float]]:
+        """Films whose learned vectors point the same way (cosine similarity)."""
+        i = self.movie_index[movie_id]
+        norms = np.linalg.norm(self.Q, axis=1)
+        norms[norms == 0] = 1.0
+        sims = (self.Q @ self.Q[i]) / (norms * norms[i])
+        sims[i] = -np.inf
+        top = np.argsort(-sims)[:k]
+        return [(int(self.movie_ids[j]), float(sims[j])) for j in top]

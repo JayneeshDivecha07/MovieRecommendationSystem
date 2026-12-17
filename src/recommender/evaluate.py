@@ -109,7 +109,8 @@ def main() -> None:
     args = parser.parse_args()
     table = run(args.data_dir)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    markdown = table.to_markdown(index=False, floatfmt=".4f", missingval="n/a")
+    table["rmse"] = table["rmse"].map(lambda v: "n/a" if pd.isna(v) else f"{v:.4f}")
+    markdown = table.to_markdown(index=False, floatfmt=".4f")
     args.output.write_text(markdown + "\n")
     print(f"\nWrote {args.output}")
 
