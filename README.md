@@ -79,7 +79,7 @@ Then open http://127.0.0.1:8000/docs for interactive API docs.
 Example: `/movies/50/similar?k=4` (Star Wars) returns Return of the Jedi,
 Toy Story, The Godfather and The Empire Strikes Back.
 
-A `Dockerfile` is included (`docker build -t recommender . && docker run -p 8000:8000 recommender`).
+A `Dockerfile` is included (`docker build -t recommender . && docker run -p 8000:8000 recommender`). CI builds the image and queries the running API on every change.
 
 ## Testing
 
